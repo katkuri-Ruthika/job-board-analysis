@@ -1,0 +1,133 @@
+
+=== Data cleaning ===
+Rows in file: 1206
+Exact duplicate rows removed: 6
+work_mode labels standardised: 9
+Blank source set to 'unknown': 15
+Rows identical except for id (kept): 2
+Rows analysed: 1200
+
+=== Q1. Hires per 100 applications, by source ===
+          applications  hires  per_100
+source                                
+referral           121     13    10.74
+email              160     13     8.12
+search             439     25     5.69
+college            208      7     3.37
+social             257      6     2.33
+unknown             15      0     0.00
+
+Referral against each other source (Fisher exact p-value):
+  vs email: p = 0.534
+  vs search: p = 0.065
+  vs college: p = 0.014
+  vs social: p = 0.001
+
+Per 100, by role:
+source         college  email  referral  search  social  unknown
+role_category                                                   
+Data               0.0    3.0       4.8     7.4     4.4      0.0
+Design             6.7    7.4      23.1    10.6     3.1      NaN
+Finance            0.0    0.0       0.0     2.9     0.0      0.0
+Marketing          5.6   15.4      22.2     3.8     4.1      0.0
+Operations        20.0    5.3      11.1     5.8     0.0      0.0
+Software           0.0   11.4       7.0     4.8     1.4      0.0
+
+Hire counts, by role (note how small they are):
+source         college  email  referral  search  social  unknown
+role_category                                                   
+Data                 0      1         1       6       2        0
+Design               2      2         3       5       1        0
+Finance              0      0         0       1       0        0
+Marketing            2      4         4       3       2        0
+Operations           3      1         2       3       0        0
+Software             0      5         3       7       1        0
+
+=== Q2. Shortlist rate: all 4 steps vs fewer ===
+             applications  shortlisted    rate
+all_4_steps                                   
+False                 797           74  0.0928
+True                  403          195  0.4839
+Gap: 39.1 points, ratio: 5.2x
+
+Shortlist rate by steps done:
+steps_done
+0    0.085
+1    0.056
+2    0.089
+3    0.128
+4    0.484
+Name: is_shortlisted, dtype: float64
+
+Shortlist rate by role_category:
+all_4_steps    False  True 
+role_category              
+Data           0.103  0.516
+Design         0.084  0.574
+Finance        0.077  0.474
+Marketing      0.104  0.523
+Operations     0.141  0.500
+Software       0.067  0.415
+
+Shortlist rate by source:
+all_4_steps  False  True 
+source                   
+college      0.090  0.514
+email        0.095  0.491
+referral     0.039  0.467
+search       0.106  0.500
+social       0.090  0.444
+unknown      0.167  0.333
+
+Shortlist rate by pay:
+all_4_steps  False  True 
+pay                      
+paid         0.095  0.494
+unpaid       0.089  0.470
+
+=== Q3. Replies: paid vs unpaid ===
+pay                        paid   unpaid
+applications            734.000  466.000
+never_replied            96.000  138.000
+never_replied_share       0.131    0.296
+median_days_if_replied    3.000    7.000
+mean_days_if_replied      3.221    7.625
+Replied within 3 days: paid 56.0%, unpaid 10.7%
+Replied within 7 days: paid 83.7%, unpaid 41.0%
+Replied within 14 days: paid 86.9%, unpaid 63.9%
+
+Share never replied, by role_category:
+pay             paid  unpaid
+role_category               
+Data           0.068   0.279
+Design         0.132   0.172
+Finance        0.141   0.385
+Marketing      0.127   0.313
+Operations     0.155   0.327
+Software       0.157   0.310
+
+Share never replied, by month:
+pay       paid  unpaid
+month                 
+2026-07  0.115   0.270
+2026-08  0.153   0.341
+2026-09  0.128   0.272
+
+Share never replied, by source:
+pay        paid  unpaid
+source                 
+college   0.078   0.261
+email     0.078   0.368
+referral  0.105   0.289
+search    0.154   0.314
+social    0.185   0.263
+unknown   0.000   0.200
+
+Share never replied, by work_mode:
+pay         paid  unpaid
+work_mode               
+hybrid     0.121   0.275
+on_site    0.141   0.301
+remote     0.132   0.310
+
+Chart and tables saved in: outputs/
