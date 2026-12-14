@@ -35,9 +35,3 @@ data and the role-level table to `outputs/`.
 - Referral is compared with other sources using Fisher's exact test.
 - Results are observational and do not show cause.
 
-## Use of AI
-
-Claude (an AI tool by Anthropic) wrote the first version of the analysis script,
-the chart, the note and this README.
-
-**What I changed:** _fill this in before submitting._
